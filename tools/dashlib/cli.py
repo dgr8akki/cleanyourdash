@@ -95,11 +95,28 @@ def cmd_plan(args, env):
     return apply.plan(adb.Adb(env=env), env, args.list, args.allow, args.projection)
 
 
+# apply ---------------------------------------------------------------------------
+
+def add_apply(sub):
+    p = sub.add_parser("apply", help="disable the next batch from a list (changes the unit)")
+    p.add_argument("list", metavar="LIST", help="the unit list, such as units/<unit>/debloat.txt")
+    p.add_argument("--parked", action="store_true", help="confirm the car is parked and stays parked")
+    p.add_argument("--batch", type=int, default=apply.MAX_BATCH, metavar="N",
+                   help="packages per batch, 1 to %d (default %d)" % (apply.MAX_BATCH, apply.MAX_BATCH))
+    add_allow(p)
+    add_projection(p)
+
+
+def cmd_apply(args, env):
+    return apply.apply(adb.Adb(env=env), env, args.list, args.parked, args.batch, args.allow, args.projection)
+
+
 COMMANDS = [
     ("probe", add_probe, cmd_probe),
     ("backup", add_backup, cmd_backup),
     ("inventory", add_inventory, cmd_inventory),
     ("plan", add_plan, cmd_plan),
+    ("apply", add_apply, cmd_apply),
 ]
 
 
