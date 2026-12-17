@@ -33,7 +33,8 @@ def shell_calls():
                         words.append(arg.value)
                     else:
                         break
-                yield name, tuple(words)
+                if words:  # calls that only forward their arguments, like adb.shell(*words), are skipped
+                    yield name, tuple(words)
 
 
 class SourceTest(unittest.TestCase):
