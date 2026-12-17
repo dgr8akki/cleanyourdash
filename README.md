@@ -164,4 +164,4 @@ trademark of Apple Inc. Android and Android Auto are trademarks of Google LLC.
 
 ## Licence
 
-MIT.
+MIT. See [LICENSE](LICENSE).
