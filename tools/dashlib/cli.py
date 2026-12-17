@@ -4,7 +4,7 @@ import json
 import os
 import sys
 
-from . import adb, apply, backup, inventory, probe
+from . import adb, apply, backup, inventory, probe, restore
 from .errors import USAGE, DashError
 
 
@@ -111,12 +111,27 @@ def cmd_apply(args, env):
     return apply.apply(adb.Adb(env=env), env, args.list, args.parked, args.batch, args.allow, args.projection)
 
 
+# restore -------------------------------------------------------------------------
+
+def add_restore(sub):
+    p = sub.add_parser("restore", help="enable again what apply disabled, from the record (changes the unit)")
+    p.add_argument("--record", metavar="FILE", help="a record.json to restore from")
+    which = p.add_mutually_exclusive_group()
+    which.add_argument("--package", metavar="NAME", help="restore one package")
+    which.add_argument("--last-batch", action="store_true", help="restore only the most recent batch")
+
+
+def cmd_restore(args, env):
+    return restore.restore(adb.Adb(env=env), env, args.record, args.package, args.last_batch)
+
+
 COMMANDS = [
     ("probe", add_probe, cmd_probe),
     ("backup", add_backup, cmd_backup),
     ("inventory", add_inventory, cmd_inventory),
     ("plan", add_plan, cmd_plan),
     ("apply", add_apply, cmd_apply),
+    ("restore", add_restore, cmd_restore),
 ]
 
 

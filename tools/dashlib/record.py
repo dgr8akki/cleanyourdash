@@ -84,3 +84,9 @@ def reconcile(record, disabled):
     changed = len(kept) != len(record["applied"]) or any(e.get("result") == "pending" for e in record["applied"])
     record["applied"] = kept
     return changed
+
+
+def undoable(record):
+    """Entries restore can act on: never a refused change, never a package that was off before."""
+    before = set(record["disabled_before"])
+    return [e for e in record["applied"] if e.get("result") != "refused" and e["package"] not in before]
