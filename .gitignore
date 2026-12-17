@@ -1,0 +1,23 @@
+# Output of a session: never commit these, they describe one person's unit
+backup/
+shots/
+work/
+record.json
+*.state.json
+.cleanyourdash/
+
+# adb and Wireless debugging keys
+adbkey
+adbkey.pub
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Editors and systems
+.DS_Store
+.idea/
+.vscode/
