@@ -181,6 +181,7 @@ class ApplyTest(UnitCase):
         result = self.unit.dash("apply", self.listfile(SEVEN), "--parked")
         self.assertIn("reverse", result.stdout.lower())
         self.assertIn("steering wheel", result.stdout.lower())
+        self.assertIn("not proof", result.stdout)
         self.assertIn("restore --last-batch", result.stdout)
 
     # faults --------------------------------------------------------------------

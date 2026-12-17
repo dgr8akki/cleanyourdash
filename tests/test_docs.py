@@ -1,4 +1,5 @@
 """M7 and M8: the documents are true to the tool and to each other."""
+import ast
 import os
 import re
 import unittest
@@ -23,6 +24,32 @@ def markdown_files():
 def text(path):
     with open(path, encoding="utf-8") as handle:
         return handle.read()
+
+
+def safety_rules():
+    """Each rule in SAFETY.md: (title, pinned phrase or None, code paths, test ids)."""
+    rules = []
+    for section in text(os.path.join(ROOT, "SAFETY.md")).split("\n## ")[1:]:
+        title = section.splitlines()[0]
+        pinned = re.search(r'^\*\*Pinned in PROMPT\.md:\*\* "(.+)"$', section, re.M)
+        code = re.search(r"^\*\*Code:\*\* (.+)$", section, re.M)
+        tests = re.findall(r"^- `(tests/[\w./]+::\w+::\w+)`", section, re.M)
+        rules.append((
+            title, pinned.group(1) if pinned else None,
+            re.findall(r"`([^`]+)`", code.group(1)) if code else [], tests,
+        ))
+    return rules
+
+
+def test_exists(test_id):
+    path, cls, method = test_id.split("::")
+    full = os.path.join(ROOT, path)
+    if not os.path.isfile(full):
+        return False
+    for node in ast.parse(text(full)).body:
+        if isinstance(node, ast.ClassDef) and node.name == cls:
+            return any(isinstance(n, ast.FunctionDef) and n.name == method for n in node.body)
+    return False
 
 
 def commands():
@@ -61,6 +88,25 @@ class DocsTest(unittest.TestCase):
         for key in report.CHECKS:
             self.assertIn("`%s`" % key, checklist)
         self.assertIn("not proof", checklist)
+
+    def test_prompt_contains_each_pinned_safety_rule(self):
+        prompt = " ".join(text(os.path.join(ROOT, "PROMPT.md")).split())
+        pinned = [p for _, p, _, _ in safety_rules() if p]
+        self.assertGreaterEqual(len(pinned), 8)
+        for phrase in pinned:
+            self.assertIn(phrase, prompt)
+
+    def test_safety_names_existing_code_and_tests_for_every_rule(self):
+        rules = safety_rules()
+        self.assertGreaterEqual(len(rules), 12)
+        for title, _, code, tests in rules:
+            with self.subTest(rule=title):
+                self.assertTrue(code, "no code named")
+                self.assertTrue(tests, "no test named")
+                for path in code:
+                    self.assertTrue(os.path.exists(os.path.join(ROOT, path)), path)
+                for test_id in tests:
+                    self.assertTrue(test_exists(test_id), test_id)
 
 
 if __name__ == "__main__":
