@@ -1,8 +1,10 @@
 """Command line parser for tools/dash.py. Each command is one block below."""
 import argparse
+import json
 import os
 import sys
 
+from . import adb, probe
 from .errors import USAGE, DashError
 
 
@@ -13,7 +15,24 @@ class Parser(argparse.ArgumentParser):
         sys.exit(USAGE)
 
 
+# probe ---------------------------------------------------------------------------
+
+def add_probe(sub):
+    p = sub.add_parser("probe", help="identify the unit (changes nothing)")
+    p.add_argument("--json", action="store_true", help="print JSON")
+
+
+def cmd_probe(args, env):
+    info = probe.probe(adb.Adb(env=env))
+    if args.json:
+        print(json.dumps(info, indent=2, sort_keys=True))
+    else:
+        print(probe.describe(info))
+    return 0
+
+
 COMMANDS = [
+    ("probe", add_probe, cmd_probe),
 ]
 
 
