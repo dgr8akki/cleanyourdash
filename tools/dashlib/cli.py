@@ -4,7 +4,7 @@ import json
 import os
 import sys
 
-from . import adb, apply, backup, check, inventory, probe, restore
+from . import adb, apply, backup, check, inventory, netcheck, probe, restore
 from .errors import USAGE, DashError
 
 
@@ -160,6 +160,20 @@ def cmd_restore_script(args, env):
     return 0
 
 
+# closed --------------------------------------------------------------------------
+
+def add_closed(sub):
+    p = sub.add_parser("closed", help="exit 0 when the debugging port refuses connections (changes nothing)")
+    p.add_argument("host", metavar="HOST", help="the unit's address, such as 192.0.2.10")
+    p.add_argument("port", metavar="PORT", nargs="?", default=str(netcheck.DEFAULT_PORT), help="default 5555")
+
+
+def cmd_closed(args, env):
+    code, message = netcheck.closed(netcheck.check_host(args.host), netcheck.check_port(args.port))
+    print(message)
+    return code
+
+
 COMMANDS = [
     ("probe", add_probe, cmd_probe),
     ("backup", add_backup, cmd_backup),
@@ -169,6 +183,7 @@ COMMANDS = [
     ("check", add_check, cmd_check),
     ("restore", add_restore, cmd_restore),
     ("restore-script", add_restore_script, cmd_restore_script),
+    ("closed", add_closed, cmd_closed),
 ]
 
 
