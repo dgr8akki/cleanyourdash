@@ -1,8 +1,8 @@
-"""M5: restore."""
+"""M5: restore and restore-script."""
 import os
 import unittest
 
-from support import SEVEN, FakeUnit, changes, load_record, record_path, write_list
+from support import SEVEN, FakeUnit, changes, load_record, read_text, record_path, write_list
 
 
 class RestoreTest(unittest.TestCase):
@@ -105,6 +105,38 @@ class RestoreTest(unittest.TestCase):
         result = self.unit.dash("restore")
         self.assertEqual(result.returncode, 2)
         self.assertIn("offline", result.stderr)
+
+
+class RestoreScriptTest(unittest.TestCase):
+    def setUp(self):
+        self.unit = FakeUnit()
+        self.unit.dash("apply", write_list(self.unit.dir, SEVEN), "--parked")
+
+    def tearDown(self):
+        self.unit.cleanup()
+
+    def test_one_enable_line_per_applied_package_and_nothing_else(self):
+        result = self.unit.dash("restore-script")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        lines = [line for line in result.stdout.splitlines() if line.strip()]
+        self.assertEqual(lines, ["adb shell pm enable --user 0 %s" % name for name in SEVEN[:5]])
+
+    def test_out_writes_the_script_to_a_file(self):
+        out = os.path.join(self.unit.dir, "restore.txt")
+        result = self.unit.dash("restore-script", "--out", out)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        lines = [line for line in read_text(out).splitlines() if line.strip()]
+        self.assertEqual(len(lines), 5)
+        self.assertTrue(all(line.startswith("adb shell pm enable --user 0 ") for line in lines))
+
+    def test_works_without_a_connected_unit(self):
+        self.unit.update(lambda s: s["faults"].update(drop_after=0))
+        result = self.unit.dash("restore-script")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(len(result.stdout.splitlines()), 5)
+
+    def test_never_names_a_package_that_was_disabled_beforehand(self):
+        self.assertNotIn("com.example.demo.mode", self.unit.dash("restore-script").stdout)
 
 
 if __name__ == "__main__":

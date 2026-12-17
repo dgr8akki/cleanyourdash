@@ -125,6 +125,26 @@ def cmd_restore(args, env):
     return restore.restore(adb.Adb(env=env), env, args.record, args.package, args.last_batch)
 
 
+# restore-script ------------------------------------------------------------------
+
+def add_restore_script(sub):
+    p = sub.add_parser("restore-script", help="write plain adb commands that undo the record (changes nothing)")
+    p.add_argument("--out", metavar="FILE", help="write to this file instead of the screen")
+    p.add_argument("--record", metavar="FILE", help="a record.json to read")
+
+
+def cmd_restore_script(args, env):
+    text = restore.script(adb.Adb(env=env), env, args.record)
+    if not args.out:
+        sys.stdout.write(text)
+        return 0
+    with open(args.out, "w", encoding="utf-8") as handle:
+        handle.write(text)
+    count = text.count("\n")
+    print("Wrote %d restore command%s to %s" % (count, "" if count == 1 else "s", args.out))
+    return 0
+
+
 COMMANDS = [
     ("probe", add_probe, cmd_probe),
     ("backup", add_backup, cmd_backup),
@@ -132,6 +152,7 @@ COMMANDS = [
     ("plan", add_plan, cmd_plan),
     ("apply", add_apply, cmd_apply),
     ("restore", add_restore, cmd_restore),
+    ("restore-script", add_restore_script, cmd_restore_script),
 ]
 
 

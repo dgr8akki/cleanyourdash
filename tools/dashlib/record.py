@@ -86,6 +86,19 @@ def reconcile(record, disabled):
     return changed
 
 
+def all_paths(env):
+    """Every record under DASH_HOME."""
+    home = data.dash_home(env)
+    if not os.path.isdir(home):
+        return []
+    found = []
+    for name in sorted(os.listdir(home)):
+        candidate = os.path.join(home, name, "record.json")
+        if os.path.isfile(candidate):
+            found.append(candidate)
+    return found
+
+
 def undoable(record):
     """Entries restore can act on: never a refused change, never a package that was off before."""
     before = set(record["disabled_before"])
