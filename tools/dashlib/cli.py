@@ -4,7 +4,7 @@ import json
 import os
 import sys
 
-from . import adb, probe
+from . import adb, backup, probe
 from .errors import USAGE, DashError
 
 
@@ -31,8 +31,22 @@ def cmd_probe(args, env):
     return 0
 
 
+# backup --------------------------------------------------------------------------
+
+def add_backup(sub):
+    p = sub.add_parser("backup", help="save package lists, properties, settings and Home (changes nothing)")
+    p.add_argument("--out", metavar="DIR", help="folder to write the backup to")
+
+
+def cmd_backup(args, env):
+    out = backup.backup(adb.Adb(env=env), env, args.out)
+    print("Backup saved to %s" % out)
+    return 0
+
+
 COMMANDS = [
     ("probe", add_probe, cmd_probe),
+    ("backup", add_backup, cmd_backup),
 ]
 
 
