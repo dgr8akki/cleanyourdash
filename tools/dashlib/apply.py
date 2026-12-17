@@ -124,7 +124,7 @@ def plan(device, env, list_path, allow=(), projection=True, out=print):
     return 0
 
 
-def apply(device, env, list_path, parked=False, batch=MAX_BATCH, allow=(), projection=True, out=print):
+def apply(device, env, list_path, parked=False, batch=MAX_BATCH, allow=(), projection=True, out=print, only=None):
     if not parked:
         raise DashError(REFUSED, PARKED)
     if not 1 <= batch <= MAX_BATCH:
@@ -137,7 +137,7 @@ def apply(device, env, list_path, parked=False, batch=MAX_BATCH, allow=(), proje
     if fatal:
         raise DashError(REFUSED, fatal_message(fatal, steps))
     skipped = [s for s in steps if s.action in ("protected", "left", "absent")]
-    todo = [s for s in steps if s.action == "disable"]
+    todo = [s for s in steps if s.action == "disable" and (only is None or s.package in only)]
     if not todo:
         out("Nothing left to disable from %s." % list_path)
         if skipped:

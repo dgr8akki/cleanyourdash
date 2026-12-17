@@ -4,7 +4,7 @@ import json
 import os
 import sys
 
-from . import adb, apply, backup, inventory, probe, restore
+from . import adb, apply, backup, check, inventory, probe, restore
 from .errors import USAGE, DashError
 
 
@@ -111,6 +111,21 @@ def cmd_apply(args, env):
     return apply.apply(adb.Adb(env=env), env, args.list, args.parked, args.batch, args.allow, args.projection)
 
 
+# check ---------------------------------------------------------------------------
+
+def add_check(sub):
+    p = sub.add_parser("check", help="compare the unit with an applied list, after a firmware update")
+    p.add_argument("list", metavar="LIST", help="the unit list that was applied")
+    p.add_argument("--fix", action="store_true", help="disable again what came back (changes the unit)")
+    p.add_argument("--parked", action="store_true", help="confirm the car is parked; needed with --fix")
+    add_allow(p)
+    add_projection(p)
+
+
+def cmd_check(args, env):
+    return check.check(adb.Adb(env=env), env, args.list, args.fix, args.parked, args.allow, args.projection)
+
+
 # restore -------------------------------------------------------------------------
 
 def add_restore(sub):
@@ -151,6 +166,7 @@ COMMANDS = [
     ("inventory", add_inventory, cmd_inventory),
     ("plan", add_plan, cmd_plan),
     ("apply", add_apply, cmd_apply),
+    ("check", add_check, cmd_check),
     ("restore", add_restore, cmd_restore),
     ("restore-script", add_restore_script, cmd_restore_script),
 ]
