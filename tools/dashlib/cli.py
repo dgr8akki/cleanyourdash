@@ -4,7 +4,7 @@ import json
 import os
 import sys
 
-from . import adb, backup, inventory, probe
+from . import adb, apply, backup, inventory, probe
 from .errors import USAGE, DashError
 
 
@@ -13,6 +13,13 @@ class Parser(argparse.ArgumentParser):
         self.print_usage(sys.stderr)
         sys.stderr.write("dash.py: %s\n" % message)
         sys.exit(USAGE)
+
+
+def add_allow(p):
+    p.add_argument(
+        "--allow", action="append", default=[], metavar="PACKAGE",
+        help="permit one protected vehicle, keyword or link package from the list; repeat per package",
+    )
 
 
 def add_projection(p):
@@ -75,10 +82,24 @@ def cmd_inventory(args, env):
     return 0
 
 
+# plan ----------------------------------------------------------------------------
+
+def add_plan(sub):
+    p = sub.add_parser("plan", help="show what apply would disable and what it would refuse (changes nothing)")
+    p.add_argument("list", metavar="LIST", help="the unit list, such as units/<unit>/debloat.txt")
+    add_allow(p)
+    add_projection(p)
+
+
+def cmd_plan(args, env):
+    return apply.plan(adb.Adb(env=env), env, args.list, args.allow, args.projection)
+
+
 COMMANDS = [
     ("probe", add_probe, cmd_probe),
     ("backup", add_backup, cmd_backup),
     ("inventory", add_inventory, cmd_inventory),
+    ("plan", add_plan, cmd_plan),
 ]
 
 

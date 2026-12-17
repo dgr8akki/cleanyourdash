@@ -80,3 +80,43 @@ class FakeUnit:
 def read_text(*parts):
     with open(os.path.join(*parts), encoding="utf-8") as handle:
         return handle.read()
+
+
+SEVEN = [
+    "com.example.appstore", "com.example.weather", "com.example.adservice", "com.example.logcollector",
+    "com.example.browser", "com.example.gallery", "com.example.calculator",
+]
+
+
+def write_list(directory, packages, keep=(), name="debloat.txt"):
+    path = os.path.join(directory, name)
+    with open(path, "w", encoding="utf-8") as handle:
+        handle.write("# Unit: test unit\n\n")
+        for package in packages:
+            handle.write("%s  # test package; evidence: fixture\n" % package)
+        for package in keep:
+            handle.write("#keep %s  # kept on purpose\n" % package)
+    return path
+
+
+def record_path(unit):
+    """The one record.json under the unit's DASH_HOME, or None."""
+    if not os.path.isdir(unit.home):
+        return None
+    for unit_id in os.listdir(unit.home):
+        path = os.path.join(unit.home, unit_id, "record.json")
+        if os.path.isfile(path):
+            return path
+    return None
+
+
+def load_record(unit):
+    with open(record_path(unit), encoding="utf-8") as handle:
+        return json.load(handle)
+
+
+CHANGES = (["pm", "disable-user"], ["pm", "enable"], ["reboot"])
+
+
+def changes(unit):
+    return [w for w in unit.shell_log() if any(w[: len(c)] == c for c in CHANGES)]
