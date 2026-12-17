@@ -7,7 +7,7 @@ proves the code does.
 Each rule below names the words pinned in [PROMPT.md](PROMPT.md) (a test fails if the
 prompt loses them), the code that enforces the rule, and the tests that prove it.
 Changes to this file, to `data/protected.json` or to CI go through an issue for the
-maintainer first. See `CONTRIBUTING.md`.
+maintainer first. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## 1. The car is parked for the whole session
 
