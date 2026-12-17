@@ -1,0 +1,180 @@
+{
+  "calls": 0,
+  "faults": {},
+  "home": "com.example.launcher/.Main",
+  "log": [],
+  "mem_kb": 1987654,
+  "packages": [
+    {
+      "enabled": true,
+      "name": "android",
+      "path": "/system/framework/framework-res.apk"
+    },
+    {
+      "enabled": true,
+      "name": "com.android.systemui",
+      "path": "/system_ext/priv-app/SystemUI/SystemUI.apk"
+    },
+    {
+      "enabled": true,
+      "home_activity": ".FallbackHome",
+      "name": "com.android.settings",
+      "path": "/system_ext/priv-app/Settings/Settings.apk"
+    },
+    {
+      "enabled": true,
+      "name": "com.android.shell",
+      "path": "/system/priv-app/Shell/Shell.apk"
+    },
+    {
+      "enabled": true,
+      "name": "com.android.phone",
+      "path": "/system/priv-app/TeleService/TeleService.apk"
+    },
+    {
+      "enabled": true,
+      "name": "com.android.server.telecom",
+      "path": "/system/priv-app/Telecom/Telecom.apk"
+    },
+    {
+      "enabled": true,
+      "name": "com.android.bluetooth",
+      "path": "/system/app/Bluetooth/Bluetooth.apk"
+    },
+    {
+      "enabled": true,
+      "name": "com.android.packageinstaller",
+      "path": "/system/priv-app/PackageInstaller/PackageInstaller.apk"
+    },
+    {
+      "enabled": true,
+      "name": "com.android.permissioncontroller",
+      "path": "/system/priv-app/PermissionController/PermissionController.apk"
+    },
+    {
+      "enabled": true,
+      "name": "com.android.providers.settings",
+      "path": "/system/priv-app/SettingsProvider/SettingsProvider.apk"
+    },
+    {
+      "enabled": true,
+      "name": "com.android.providers.media",
+      "path": "/system/priv-app/MediaProvider/MediaProvider.apk"
+    },
+    {
+      "enabled": true,
+      "name": "com.android.providers.downloads",
+      "path": "/system/priv-app/DownloadProvider/DownloadProvider.apk"
+    },
+    {
+      "enabled": true,
+      "name": "com.android.externalstorage",
+      "path": "/system/priv-app/ExternalStorageProvider/ExternalStorageProvider.apk"
+    },
+    {
+      "enabled": true,
+      "name": "com.android.inputmethod.latin",
+      "path": "/system/app/LatinIME/LatinIME.apk"
+    },
+    {
+      "enabled": true,
+      "name": "com.android.location.fused",
+      "path": "/system/priv-app/FusedLocation/FusedLocation.apk"
+    },
+    {
+      "enabled": true,
+      "name": "com.google.android.gms",
+      "path": "/system/priv-app/GmsCore/GmsCore.apk"
+    },
+    {
+      "enabled": true,
+      "name": "com.google.android.gsf",
+      "path": "/system/priv-app/GoogleServicesFramework/GoogleServicesFramework.apk"
+    },
+    {
+      "enabled": true,
+      "name": "com.android.webview",
+      "path": "/system/app/webview/webview.apk"
+    },
+    {
+      "enabled": true,
+      "label": "Car service",
+      "name": "com.syu.ms",
+      "path": "/system/app/SyuMs/SyuMs.apk"
+    },
+    {
+      "enabled": true,
+      "home_activity": ".Main",
+      "label": "Launcher",
+      "name": "com.example.launcher",
+      "path": "/system/app/Launcher/Launcher.apk",
+      "permissions": []
+    },
+    {
+      "enabled": true,
+      "label": "App Store",
+      "name": "com.example.appstore",
+      "path": "/system/app/AppStore/AppStore.apk",
+      "permissions": [
+        "android.permission.INTERNET"
+      ]
+    },
+    {
+      "enabled": true,
+      "label": "Radio",
+      "name": "com.example.radio",
+      "path": "/system/app/Radio/Radio.apk",
+      "permissions": []
+    },
+    {
+      "enabled": true,
+      "label": "ZLink",
+      "name": "com.example.zlink",
+      "path": "/system/app/ZLink/ZLink.apk",
+      "permissions": [
+        "android.permission.INTERNET"
+      ]
+    },
+    {
+      "enabled": true,
+      "label": "Weather",
+      "name": "com.example.weather",
+      "path": "/system/app/Weather/Weather.apk",
+      "permissions": [
+        "android.permission.INTERNET"
+      ]
+    }
+  ],
+  "props": {
+    "persist.sys.timezone": "UTC",
+    "ro.board.platform": "sp9863a",
+    "ro.build.display.id": "OPM1.171019.026",
+    "ro.build.fingerprint": "example/example8/example8:13/OPM1.171019.026/20250827:user/release-keys",
+    "ro.build.id": "OPM1.171019.026",
+    "ro.build.version.release": "13",
+    "ro.build.version.sdk": "27",
+    "ro.product.brand": "example",
+    "ro.product.manufacturer": "example",
+    "ro.product.model": "example8",
+    "ro.serialno": "FAKESERIAL0001"
+  },
+  "screen": "1024x600",
+  "serial": "192.0.2.11:5555",
+  "settings": {
+    "global": {
+      "adb_enabled": "1",
+      "airplane_mode_on": "0",
+      "auto_time": "1",
+      "device_name": "Example Head Unit"
+    },
+    "secure": {
+      "android_id": "0123456789abcdef",
+      "default_input_method": "com.android.inputmethod.latin/.LatinIME",
+      "location_mode": "3"
+    },
+    "system": {
+      "screen_brightness": "180",
+      "volume_music": "8"
+    }
+  }
+}

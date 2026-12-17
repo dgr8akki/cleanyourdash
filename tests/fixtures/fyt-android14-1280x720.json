@@ -1,0 +1,376 @@
+{
+  "calls": 0,
+  "faults": {},
+  "home": "com.example.launcher/.Main",
+  "log": [],
+  "mem_kb": 7812340,
+  "packages": [
+    {
+      "enabled": true,
+      "name": "android",
+      "path": "/system/framework/framework-res.apk"
+    },
+    {
+      "enabled": true,
+      "name": "com.android.systemui",
+      "path": "/system_ext/priv-app/SystemUI/SystemUI.apk"
+    },
+    {
+      "enabled": true,
+      "home_activity": ".FallbackHome",
+      "name": "com.android.settings",
+      "path": "/system_ext/priv-app/Settings/Settings.apk"
+    },
+    {
+      "enabled": true,
+      "name": "com.android.shell",
+      "path": "/system/priv-app/Shell/Shell.apk"
+    },
+    {
+      "enabled": true,
+      "name": "com.android.phone",
+      "path": "/system/priv-app/TeleService/TeleService.apk"
+    },
+    {
+      "enabled": true,
+      "name": "com.android.server.telecom",
+      "path": "/system/priv-app/Telecom/Telecom.apk"
+    },
+    {
+      "enabled": true,
+      "name": "com.android.bluetooth",
+      "path": "/system/app/Bluetooth/Bluetooth.apk"
+    },
+    {
+      "enabled": true,
+      "name": "com.android.packageinstaller",
+      "path": "/system/priv-app/PackageInstaller/PackageInstaller.apk"
+    },
+    {
+      "enabled": true,
+      "name": "com.android.permissioncontroller",
+      "path": "/system/priv-app/PermissionController/PermissionController.apk"
+    },
+    {
+      "enabled": true,
+      "name": "com.android.providers.settings",
+      "path": "/system/priv-app/SettingsProvider/SettingsProvider.apk"
+    },
+    {
+      "enabled": true,
+      "name": "com.android.providers.media",
+      "path": "/system/priv-app/MediaProvider/MediaProvider.apk"
+    },
+    {
+      "enabled": true,
+      "name": "com.android.providers.downloads",
+      "path": "/system/priv-app/DownloadProvider/DownloadProvider.apk"
+    },
+    {
+      "enabled": true,
+      "name": "com.android.externalstorage",
+      "path": "/system/priv-app/ExternalStorageProvider/ExternalStorageProvider.apk"
+    },
+    {
+      "enabled": true,
+      "name": "com.android.inputmethod.latin",
+      "path": "/system/app/LatinIME/LatinIME.apk"
+    },
+    {
+      "enabled": true,
+      "name": "com.android.location.fused",
+      "path": "/system/priv-app/FusedLocation/FusedLocation.apk"
+    },
+    {
+      "enabled": true,
+      "name": "com.google.android.gms",
+      "path": "/system/priv-app/GmsCore/GmsCore.apk"
+    },
+    {
+      "enabled": true,
+      "name": "com.google.android.gsf",
+      "path": "/system/priv-app/GoogleServicesFramework/GoogleServicesFramework.apk"
+    },
+    {
+      "enabled": true,
+      "name": "com.android.networkstack",
+      "path": "/system/priv-app/NetworkStack/NetworkStack.apk"
+    },
+    {
+      "enabled": true,
+      "name": "com.android.wifi.resources",
+      "path": "/apex/com.android.wifi/app/WifiResources.apk"
+    },
+    {
+      "enabled": true,
+      "name": "com.android.tethering",
+      "path": "/apex/com.android.tethering/priv-app/Tethering.apk"
+    },
+    {
+      "enabled": true,
+      "name": "com.google.android.webview",
+      "path": "/product/app/WebViewGoogle/WebViewGoogle.apk"
+    },
+    {
+      "enabled": true,
+      "name": "com.android.ext.services",
+      "path": "/apex/com.android.extservices/priv-app/ExtServices.apk"
+    },
+    {
+      "enabled": true,
+      "name": "com.android.modulemetadata",
+      "path": "/system/app/ModuleMetadata/ModuleMetadata.apk"
+    },
+    {
+      "enabled": true,
+      "label": "Car service",
+      "name": "com.syu.ms",
+      "path": "/system/app/SyuMs/SyuMs.apk"
+    },
+    {
+      "enabled": true,
+      "label": "Canbus",
+      "name": "com.syu.example.canbus",
+      "path": "/system/app/Canbus/Canbus.apk",
+      "permissions": [
+        "android.permission.RECEIVE_BOOT_COMPLETED"
+      ]
+    },
+    {
+      "enabled": true,
+      "home_activity": ".Main",
+      "label": "Launcher",
+      "name": "com.example.launcher",
+      "path": "/system/app/Launcher/Launcher.apk",
+      "permissions": []
+    },
+    {
+      "enabled": true,
+      "label": "App Store",
+      "name": "com.example.appstore",
+      "path": "/system/app/AppStore/AppStore.apk",
+      "permissions": [
+        "android.permission.INTERNET"
+      ]
+    },
+    {
+      "enabled": true,
+      "label": "AUX",
+      "name": "com.example.aux",
+      "path": "/system/app/AUX/AUX.apk",
+      "permissions": []
+    },
+    {
+      "enabled": true,
+      "label": "Bluetooth",
+      "name": "com.example.bt.phone",
+      "path": "/system/app/Bluetooth/Bluetooth.apk",
+      "permissions": [
+        "android.permission.BLUETOOTH_CONNECT"
+      ]
+    },
+    {
+      "enabled": true,
+      "label": "Calculator",
+      "name": "com.example.calculator",
+      "path": "/system/app/Calculator/Calculator.apk",
+      "permissions": []
+    },
+    {
+      "enabled": true,
+      "label": "Car Link 2.0",
+      "name": "com.example.carlink",
+      "path": "/system/app/CarLink20/CarLink20.apk",
+      "permissions": [
+        "android.permission.INTERNET"
+      ],
+      "services": [
+        ".ProjectionService"
+      ]
+    },
+    {
+      "enabled": true,
+      "label": "CarbitLink",
+      "name": "com.example.carbitlink",
+      "path": "/system/app/CarbitLink/CarbitLink.apk",
+      "permissions": [
+        "android.permission.INTERNET"
+      ],
+      "services": [
+        ".LinkService"
+      ]
+    },
+    {
+      "enabled": true,
+      "label": "Chrome",
+      "name": "com.example.browser",
+      "path": "/system/app/Chrome/Chrome.apk",
+      "permissions": [
+        "android.permission.INTERNET"
+      ]
+    },
+    {
+      "enabled": true,
+      "label": "Control",
+      "name": "com.example.swc",
+      "path": "/system/app/Control/Control.apk",
+      "permissions": [
+        "android.permission.RECEIVE_BOOT_COMPLETED"
+      ]
+    },
+    {
+      "enabled": true,
+      "label": "Equalizer",
+      "name": "com.example.eq",
+      "path": "/system/app/Equalizer/Equalizer.apk",
+      "permissions": []
+    },
+    {
+      "enabled": true,
+      "label": "FileManager",
+      "name": "com.example.filemanager",
+      "path": "/system/app/FileManager/FileManager.apk",
+      "permissions": []
+    },
+    {
+      "enabled": true,
+      "label": "Gallery",
+      "name": "com.example.gallery",
+      "path": "/system/app/Gallery/Gallery.apk",
+      "permissions": []
+    },
+    {
+      "enabled": true,
+      "label": "Google",
+      "name": "com.example.assistant",
+      "path": "/system/app/Google/Google.apk",
+      "permissions": [
+        "android.permission.INTERNET"
+      ]
+    },
+    {
+      "enabled": true,
+      "label": "Radio",
+      "name": "com.example.radio",
+      "path": "/system/app/Radio/Radio.apk",
+      "permissions": []
+    },
+    {
+      "enabled": true,
+      "label": "Music",
+      "name": "com.example.music",
+      "path": "/system/app/Music/Music.apk",
+      "permissions": []
+    },
+    {
+      "enabled": true,
+      "label": "Video Player",
+      "name": "com.example.videoplayer",
+      "path": "/system/app/VideoPlayer/VideoPlayer.apk",
+      "permissions": []
+    },
+    {
+      "enabled": true,
+      "label": "Wallpaper",
+      "name": "com.example.wallpaper",
+      "path": "/system/app/Wallpaper/Wallpaper.apk",
+      "permissions": []
+    },
+    {
+      "enabled": true,
+      "label": "Play Store",
+      "name": "com.example.playstore",
+      "path": "/system/app/PlayStore/PlayStore.apk",
+      "permissions": [
+        "android.permission.INTERNET"
+      ]
+    },
+    {
+      "enabled": true,
+      "label": "Maps",
+      "name": "com.example.maps",
+      "path": "/system/app/Maps/Maps.apk",
+      "permissions": [
+        "android.permission.INTERNET"
+      ]
+    },
+    {
+      "enabled": true,
+      "label": "System update",
+      "name": "com.example.ota.updater",
+      "path": "/system/app/Systemupdate/Systemupdate.apk",
+      "permissions": [
+        "android.permission.INTERNET"
+      ]
+    },
+    {
+      "enabled": true,
+      "label": "Weather",
+      "name": "com.example.weather",
+      "path": "/system/app/Weather/Weather.apk",
+      "permissions": [
+        "android.permission.INTERNET"
+      ]
+    },
+    {
+      "enabled": true,
+      "label": "Ad service",
+      "name": "com.example.adservice",
+      "path": "/system/app/Adservice/Adservice.apk",
+      "permissions": [
+        "android.permission.INTERNET",
+        "android.permission.RECEIVE_BOOT_COMPLETED"
+      ]
+    },
+    {
+      "enabled": true,
+      "label": "Log collector",
+      "name": "com.example.logcollector",
+      "path": "/system/app/Logcollector/Logcollector.apk",
+      "permissions": [
+        "android.permission.INTERNET"
+      ]
+    },
+    {
+      "enabled": false,
+      "label": "Demo mode",
+      "name": "com.example.demo.mode",
+      "path": "/system/app/Demomode/Demomode.apk",
+      "permissions": []
+    }
+  ],
+  "props": {
+    "dhcp.wlan0.ipaddress": "192.0.2.10",
+    "persist.sys.timezone": "UTC",
+    "ro.board.platform": "ums9620",
+    "ro.build.display.id": "UP1A.231005.007",
+    "ro.build.fingerprint": "example/example7865/example7865:14/UP1A.231005.007/20250827:user/release-keys",
+    "ro.build.id": "UP1A.231005.007",
+    "ro.build.version.release": "14",
+    "ro.build.version.sdk": "34",
+    "ro.product.brand": "example",
+    "ro.product.manufacturer": "example",
+    "ro.product.model": "example7865",
+    "ro.serialno": "FAKESERIAL0001"
+  },
+  "screen": "1280x720",
+  "serial": "192.0.2.10:5555",
+  "settings": {
+    "global": {
+      "adb_enabled": "1",
+      "airplane_mode_on": "0",
+      "auto_time": "1",
+      "device_name": "Example Head Unit",
+      "wifi_networks_available_notification_on": "1"
+    },
+    "secure": {
+      "android_id": "0123456789abcdef",
+      "default_input_method": "com.android.inputmethod.latin/.LatinIME",
+      "location_mode": "3"
+    },
+    "system": {
+      "screen_brightness": "180",
+      "volume_music": "8"
+    }
+  }
+}

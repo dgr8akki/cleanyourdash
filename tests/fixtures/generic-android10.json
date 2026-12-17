@@ -1,0 +1,190 @@
+{
+  "calls": 0,
+  "faults": {},
+  "home": "com.example.launcher3/.Launcher",
+  "log": [],
+  "mem_kb": 2987654,
+  "packages": [
+    {
+      "enabled": true,
+      "name": "android",
+      "path": "/system/framework/framework-res.apk"
+    },
+    {
+      "enabled": true,
+      "name": "com.android.systemui",
+      "path": "/system_ext/priv-app/SystemUI/SystemUI.apk"
+    },
+    {
+      "enabled": true,
+      "home_activity": ".FallbackHome",
+      "name": "com.android.settings",
+      "path": "/system_ext/priv-app/Settings/Settings.apk"
+    },
+    {
+      "enabled": true,
+      "name": "com.android.shell",
+      "path": "/system/priv-app/Shell/Shell.apk"
+    },
+    {
+      "enabled": true,
+      "name": "com.android.phone",
+      "path": "/system/priv-app/TeleService/TeleService.apk"
+    },
+    {
+      "enabled": true,
+      "name": "com.android.server.telecom",
+      "path": "/system/priv-app/Telecom/Telecom.apk"
+    },
+    {
+      "enabled": true,
+      "name": "com.android.bluetooth",
+      "path": "/system/app/Bluetooth/Bluetooth.apk"
+    },
+    {
+      "enabled": true,
+      "name": "com.android.packageinstaller",
+      "path": "/system/priv-app/PackageInstaller/PackageInstaller.apk"
+    },
+    {
+      "enabled": true,
+      "name": "com.android.permissioncontroller",
+      "path": "/system/priv-app/PermissionController/PermissionController.apk"
+    },
+    {
+      "enabled": true,
+      "name": "com.android.providers.settings",
+      "path": "/system/priv-app/SettingsProvider/SettingsProvider.apk"
+    },
+    {
+      "enabled": true,
+      "name": "com.android.providers.media",
+      "path": "/system/priv-app/MediaProvider/MediaProvider.apk"
+    },
+    {
+      "enabled": true,
+      "name": "com.android.providers.downloads",
+      "path": "/system/priv-app/DownloadProvider/DownloadProvider.apk"
+    },
+    {
+      "enabled": true,
+      "name": "com.android.externalstorage",
+      "path": "/system/priv-app/ExternalStorageProvider/ExternalStorageProvider.apk"
+    },
+    {
+      "enabled": true,
+      "name": "com.android.inputmethod.latin",
+      "path": "/system/app/LatinIME/LatinIME.apk"
+    },
+    {
+      "enabled": true,
+      "name": "com.android.location.fused",
+      "path": "/system/priv-app/FusedLocation/FusedLocation.apk"
+    },
+    {
+      "enabled": true,
+      "name": "com.google.android.gms",
+      "path": "/system/priv-app/GmsCore/GmsCore.apk"
+    },
+    {
+      "enabled": true,
+      "name": "com.google.android.gsf",
+      "path": "/system/priv-app/GoogleServicesFramework/GoogleServicesFramework.apk"
+    },
+    {
+      "enabled": true,
+      "name": "com.android.networkstack",
+      "path": "/system/priv-app/NetworkStack/NetworkStack.apk"
+    },
+    {
+      "enabled": true,
+      "name": "com.android.wifi.resources",
+      "path": "/apex/com.android.wifi/app/WifiResources.apk"
+    },
+    {
+      "enabled": true,
+      "name": "com.android.tethering",
+      "path": "/apex/com.android.tethering/priv-app/Tethering.apk"
+    },
+    {
+      "enabled": true,
+      "name": "com.google.android.webview",
+      "path": "/product/app/WebViewGoogle/WebViewGoogle.apk"
+    },
+    {
+      "enabled": true,
+      "name": "com.android.ext.services",
+      "path": "/apex/com.android.extservices/priv-app/ExtServices.apk"
+    },
+    {
+      "enabled": true,
+      "name": "com.android.modulemetadata",
+      "path": "/system/app/ModuleMetadata/ModuleMetadata.apk"
+    },
+    {
+      "enabled": true,
+      "home_activity": ".Launcher",
+      "label": "Home",
+      "name": "com.example.launcher3",
+      "path": "/system/app/Home/Home.apk",
+      "permissions": []
+    },
+    {
+      "enabled": true,
+      "label": "Store",
+      "name": "com.example.store",
+      "path": "/system/app/Store/Store.apk",
+      "permissions": [
+        "android.permission.INTERNET"
+      ]
+    },
+    {
+      "enabled": true,
+      "label": "Reverse camera",
+      "name": "com.example.camera.reverse",
+      "path": "/system/app/Reversecamera/Reversecamera.apk",
+      "permissions": []
+    },
+    {
+      "enabled": true,
+      "label": "News",
+      "name": "com.example.news",
+      "path": "/system/app/News/News.apk",
+      "permissions": [
+        "android.permission.INTERNET"
+      ]
+    }
+  ],
+  "props": {
+    "persist.sys.timezone": "UTC",
+    "ro.board.platform": "msm8953",
+    "ro.build.display.id": "QP1A.190711.020",
+    "ro.build.fingerprint": "example/generic10/generic10:10/QP1A.190711.020/20250827:user/release-keys",
+    "ro.build.id": "QP1A.190711.020",
+    "ro.build.version.release": "10",
+    "ro.build.version.sdk": "29",
+    "ro.product.brand": "example",
+    "ro.product.manufacturer": "example",
+    "ro.product.model": "generic10",
+    "ro.serialno": "FAKESERIAL0001"
+  },
+  "screen": "1280x720",
+  "serial": "192.0.2.13:5555",
+  "settings": {
+    "global": {
+      "adb_enabled": "1",
+      "airplane_mode_on": "0",
+      "auto_time": "1",
+      "device_name": "Example Head Unit"
+    },
+    "secure": {
+      "android_id": "0123456789abcdef",
+      "default_input_method": "com.android.inputmethod.latin/.LatinIME",
+      "location_mode": "3"
+    },
+    "system": {
+      "screen_brightness": "180",
+      "volume_music": "8"
+    }
+  }
+}
