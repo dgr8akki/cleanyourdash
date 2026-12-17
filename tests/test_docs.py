@@ -5,7 +5,7 @@ import unittest
 
 from support import ROOT
 
-from dashlib import cli
+from dashlib import cli, report
 
 FENCE = re.compile(r"^(`{3,})[^\n]*\n.*?^\1\s*$", re.S | re.M)
 LINK = re.compile(r"\[[^\]]*\]\(([^)\s]+)\)")
@@ -55,6 +55,12 @@ class DocsTest(unittest.TestCase):
                 if name not in known:
                     unknown.append("%s: %s" % (os.path.relpath(path, ROOT), name))
         self.assertEqual(unknown, [])
+
+    def test_the_car_checklist_covers_every_check_a_unit_records(self):
+        checklist = text(os.path.join(ROOT, "docs", "checklist.md"))
+        for key in report.CHECKS:
+            self.assertIn("`%s`" % key, checklist)
+        self.assertIn("not proof", checklist)
 
 
 if __name__ == "__main__":
