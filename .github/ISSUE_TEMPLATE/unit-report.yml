@@ -1,0 +1,86 @@
+name: Unit report
+description: Tell us about a head unit you cleaned, so it can join the library in units/.
+title: "Unit: <family> <chip> in <car>"
+labels: ["unit"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        `python3 tools/dash.py report` writes a draft with identifiers removed. Paste from it.
+        If you can, open a pull request instead, following docs/workflows/unit-list.md.
+  - type: dropdown
+    id: family
+    attributes:
+      label: Board family (from `probe`)
+      options:
+        - fyt
+        - mtc
+        - tw
+        - generic
+    validations:
+      required: true
+  - type: input
+    id: chip
+    attributes:
+      label: Chip
+      placeholder: UIS7865
+    validations:
+      required: true
+  - type: input
+    id: android
+    attributes:
+      label: True Android version and SDK level (from `probe`, not the Settings page)
+      placeholder: 14 (SDK 34)
+    validations:
+      required: true
+  - type: input
+    id: build
+    attributes:
+      label: Build number
+      placeholder: UP1A.231005.007
+    validations:
+      required: true
+  - type: input
+    id: mcu
+    attributes:
+      label: MCU version string
+    validations:
+      required: true
+  - type: input
+    id: car
+    attributes:
+      label: Car
+      placeholder: Toyota C-HR
+    validations:
+      required: true
+  - type: input
+    id: projection
+    attributes:
+      label: Phone projection
+      placeholder: CarPlay through Car Link 2.0, or none
+  - type: textarea
+    id: list
+    attributes:
+      label: The list you applied, with a comment on every line
+      render: text
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Car checks that passed after the last batch and after a restart
+      options:
+        - label: Reverse camera
+        - label: Steering wheel buttons
+        - label: Radio
+        - label: Bluetooth call
+        - label: Audio output
+        - label: Phone projection
+        - label: Restart
+  - type: checkboxes
+    id: identifiers
+    attributes:
+      label: Privacy
+      options:
+        - label: I removed IP addresses, MAC addresses, serial numbers, Wi-Fi names and account names.
+          required: true
