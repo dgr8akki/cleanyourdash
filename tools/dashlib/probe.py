@@ -1,5 +1,6 @@
 """probe: what the unit is, read only."""
 import hashlib
+import os
 import re
 
 from . import data
@@ -97,6 +98,31 @@ def snapshot(device):
     return {
         "packages": packages,
         "disabled": parse_packages(device.shell("pm", "list", "packages", "-d")),
+        "family": detect_family(packages),
+        "home": home,
+        "home_owner": owner,
+        "home_claimants": claimants,
+        "keyboard": secure.get("default_input_method", "").split("/")[0] or None,
+    }
+
+
+def snapshot_from_file(path):
+    """The same, offline: from a saved package list, using the rest of its backup when present."""
+
+    def sibling(name):
+        other = os.path.join(os.path.dirname(os.path.abspath(path)), name)
+        if os.path.isfile(other):
+            with open(other, encoding="utf-8") as handle:
+                return handle.read()
+        return ""
+
+    with open(path, encoding="utf-8") as handle:
+        packages = parse_packages(handle.read())
+    home, owner, claimants = parse_home(sibling("home.txt"), sibling("home-claimants.txt"))
+    secure = parse_settings(sibling("settings-secure.txt"))
+    return {
+        "packages": packages,
+        "disabled": parse_packages(sibling("disabled.txt")),
         "family": detect_family(packages),
         "home": home,
         "home_owner": owner,

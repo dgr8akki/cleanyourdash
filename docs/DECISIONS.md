@@ -20,3 +20,4 @@ protection in code, small core, plain language.
 | 12 | Unit id | The first 12 hex digits of the SHA-256 of `ro.build.fingerprint`. | Stable per firmware build, short enough to read, and not a serial number. |
 | 13 | backup | The default folder is `$DASH_HOME/<unit id>/backups/<UTC time>/`, and it also holds `probe.json`. `backup` refuses a folder that already holds files. | Keeps every backup, never overwrites one, and records what the unit was at the time. |
 | 14 | backup | Home is saved as two files: `home.txt` (the Home answer) and `home-claimants.txt` (every app that answers Home). | Each file holds one command's output, which keeps offline parsing simple. |
+| 15 | inventory | `--from FILE` reads a package list. When FILE is a backup's `packages.txt`, the Home answer, keyboard and disabled list are read from the same backup, so the result equals the online one. | Works offline, as the design asks, without a second flag. |

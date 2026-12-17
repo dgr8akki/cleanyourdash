@@ -4,7 +4,7 @@ import json
 import os
 import sys
 
-from . import adb, backup, probe
+from . import adb, backup, inventory, probe
 from .errors import USAGE, DashError
 
 
@@ -13,6 +13,13 @@ class Parser(argparse.ArgumentParser):
         self.print_usage(sys.stderr)
         sys.stderr.write("dash.py: %s\n" % message)
         sys.exit(USAGE)
+
+
+def add_projection(p):
+    p.add_argument(
+        "--no-projection", dest="projection", action="store_false",
+        help="the owner does not use CarPlay or Android Auto: phone projection bridges are not protected",
+    )
 
 
 # probe ---------------------------------------------------------------------------
@@ -44,9 +51,34 @@ def cmd_backup(args, env):
     return 0
 
 
+# inventory -----------------------------------------------------------------------
+
+def add_inventory(sub):
+    p = sub.add_parser("inventory", help="classify every package (changes nothing)")
+    p.add_argument("--from", dest="source", metavar="FILE", help="a saved package list, such as a backup's packages.txt")
+    p.add_argument("--json", action="store_true", help="print JSON")
+    add_projection(p)
+
+
+def cmd_inventory(args, env):
+    if args.source:
+        if not os.path.isfile(args.source):
+            raise DashError(USAGE, "%s is not a file." % args.source)
+        snap = probe.snapshot_from_file(args.source)
+    else:
+        snap = probe.snapshot(adb.Adb(env=env))
+    result = inventory.inventory(snap, projection=args.projection)
+    if args.json:
+        print(json.dumps(result, indent=2, sort_keys=True))
+    else:
+        sys.stdout.write(inventory.describe(result))
+    return 0
+
+
 COMMANDS = [
     ("probe", add_probe, cmd_probe),
     ("backup", add_backup, cmd_backup),
+    ("inventory", add_inventory, cmd_inventory),
 ]
 
 
