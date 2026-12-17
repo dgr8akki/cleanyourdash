@@ -4,7 +4,7 @@ import json
 import os
 import sys
 
-from . import adb, apply, backup, check, inventory, netcheck, probe, restore
+from . import adb, apply, backup, check, inventory, netcheck, probe, report, restore
 from .errors import USAGE, DashError
 
 
@@ -174,6 +174,17 @@ def cmd_closed(args, env):
     return code
 
 
+# report --------------------------------------------------------------------------
+
+def add_report(sub):
+    p = sub.add_parser("report", help="write a sanitised unit.json draft and package list (changes nothing)")
+    p.add_argument("--out", metavar="FILE", help="where to write the unit.json draft; packages.txt goes beside it")
+
+
+def cmd_report(args, env):
+    return report.report(adb.Adb(env=env), env, args.out)
+
+
 COMMANDS = [
     ("probe", add_probe, cmd_probe),
     ("backup", add_backup, cmd_backup),
@@ -184,6 +195,7 @@ COMMANDS = [
     ("restore", add_restore, cmd_restore),
     ("restore-script", add_restore_script, cmd_restore_script),
     ("closed", add_closed, cmd_closed),
+    ("report", add_report, cmd_report),
 ]
 
 
