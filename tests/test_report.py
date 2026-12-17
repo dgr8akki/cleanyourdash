@@ -1,6 +1,8 @@
-"""M6: report and the unit schema."""
+"""M6: report, the unit schema and the units table."""
 import json
 import os
+import shutil
+import tempfile
 import unittest
 
 from support import FakeUnit, read_text
@@ -101,6 +103,24 @@ class SchemaTest(unittest.TestCase):
         draft = dict(self.GOOD, chip="", mcu="", car="", projection="")
         self.assertEqual(report.validate(draft, draft=True), [])
         self.assertTrue(report.validate(draft))
+
+
+class TableTest(unittest.TestCase):
+    def test_table_lists_every_unit(self):
+        folder = tempfile.mkdtemp()
+        try:
+            for unit_id, car in (("fyt-uis7865-toyota-chr", "Toyota C-HR"), ("mtc-px6-example-car", "Example car")):
+                os.makedirs(os.path.join(folder, unit_id))
+                record = dict(SchemaTest.GOOD, id=unit_id, car=car)
+                with open(os.path.join(folder, unit_id, "unit.json"), "w", encoding="utf-8") as handle:
+                    json.dump(record, handle)
+            table = report.table(folder)
+            self.assertIn("| [fyt-uis7865-toyota-chr](fyt-uis7865-toyota-chr/) |", table)
+            self.assertIn("Example car", table)
+            self.assertIn("1 of 7 passed", table)
+            self.assertLess(table.index("fyt-uis7865"), table.index("mtc-px6"))
+        finally:
+            shutil.rmtree(folder)
 
 
 if __name__ == "__main__":

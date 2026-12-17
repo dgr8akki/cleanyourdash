@@ -179,9 +179,13 @@ def cmd_closed(args, env):
 def add_report(sub):
     p = sub.add_parser("report", help="write a sanitised unit.json draft and package list (changes nothing)")
     p.add_argument("--out", metavar="FILE", help="where to write the unit.json draft; packages.txt goes beside it")
+    p.add_argument("--table", action="store_true", help="print the units table for units/README.md, without a unit")
 
 
 def cmd_report(args, env):
+    if args.table:
+        sys.stdout.write(report.table())
+        return 0
     return report.report(adb.Adb(env=env), env, args.out)
 
 
