@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "id": "fyt-uis7865-toyota-chr",
+  "family": "fyt",
+  "chip": "UIS7865",
+  "android": "14",
+  "sdk": 34,
+  "build": "UP1A.231005.007",
+  "mcu": "NOR_53_L6319_G23P48F64_3G_E60_V:1.0_FYT",
+  "screen": "1280x720",
+  "car": "Toyota C-HR",
+  "projection": "CarPlay through Car Link 2.0",
+  "checks": {}
+}

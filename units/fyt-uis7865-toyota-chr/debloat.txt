@@ -1,0 +1,6 @@
+# Unit: FYT UIS7865, Android 14 (UP1A.231005.007), 1280x720
+# MCU: NOR_53_L6319_G23P48F64_3G_E60_V:1.0_FYT
+# Car: Toyota C-HR. Phone projection: CarPlay through Car Link 2.0
+#
+# Apply:  DASH_SERIAL=<unit> python3 tools/dash.py apply units/fyt-uis7865-toyota-chr/debloat.txt --parked
+# Undo:   DASH_SERIAL=<unit> python3 tools/dash.py restore
