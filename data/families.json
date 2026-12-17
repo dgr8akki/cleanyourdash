@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "families": [
+    {
+      "id": "fyt",
+      "name": "FYT",
+      "recognised_by": {"package": "com.syu.ms"},
+      "reason": "FYT boards run their car functions in com.syu.ms, whatever brand is on the box."
+    },
+    {
+      "id": "mtc",
+      "name": "MTC",
+      "recognised_by": {"contains": "microntek"},
+      "reason": "MTC boards (PX5, PX6 and similar) ship Microntek services for their car functions."
+    },
+    {
+      "id": "tw",
+      "name": "DoFun (TW)",
+      "recognised_by": {"package": "com.tw.core"},
+      "reason": "DoFun boards run their car functions in com.tw.core."
+    }
+  ],
+  "fallback": "generic"
+}

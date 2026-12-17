@@ -1,0 +1,199 @@
+{
+  "schema": 1,
+  "core": [
+    {
+      "pattern": "^android$",
+      "reason": "Android itself. The unit cannot start without it.",
+      "source": "Core package rule idea from cleanyourtv by Gathin23 (MIT), written for head units in this project's own words; Role of the package in Android itself (Android Open Source Project)"
+    },
+    {
+      "pattern": "^android\\.ext\\.(services|shared)$",
+      "reason": "Shared Android services that other system parts depend on.",
+      "source": "Core package rule idea from cleanyourtv by Gathin23 (MIT), written for head units in this project's own words; Role of the package in Android itself (Android Open Source Project)"
+    },
+    {
+      "pattern": "^com\\.android\\.systemui$",
+      "reason": "The status bar, navigation buttons and notifications.",
+      "source": "Core package rule idea from cleanyourtv by Gathin23 (MIT), written for head units in this project's own words; Role of the package in Android itself (Android Open Source Project)"
+    },
+    {
+      "pattern": "^com\\.android\\.settings$",
+      "reason": "The Settings app. It is also your way back: Settings, Apps can turn any app on again.",
+      "source": "Core package rule idea from cleanyourtv by Gathin23 (MIT), written for head units in this project's own words; Role of the package in Android itself (Android Open Source Project)"
+    },
+    {
+      "pattern": "^com\\.android\\.shell$",
+      "reason": "The shell that adb uses. Without it nothing can be restored over adb.",
+      "source": "Core package rule idea from cleanyourtv by Gathin23 (MIT), written for head units in this project's own words; Role of the package in Android itself (Android Open Source Project)"
+    },
+    {
+      "pattern": "^com\\.android\\.(phone|server\\.telecom)$",
+      "reason": "Call handling. Bluetooth calls go through it.",
+      "source": "Core package rule idea from cleanyourtv by Gathin23 (MIT), written for head units in this project's own words; Role of the package in Android itself (Android Open Source Project)"
+    },
+    {
+      "pattern": "^com\\.android\\.bluetooth$",
+      "reason": "Bluetooth: calls, music from your phone and wireless phone projection.",
+      "source": "Core package rule idea from cleanyourtv by Gathin23 (MIT), written for head units in this project's own words; Role of the package in Android itself (Android Open Source Project)"
+    },
+    {
+      "pattern": "^com\\.android\\.nfc$",
+      "reason": "Near field communication, part of the system on units that have it.",
+      "source": "Core package rule idea from cleanyourtv by Gathin23 (MIT), written for head units in this project's own words; Role of the package in Android itself (Android Open Source Project)"
+    },
+    {
+      "pattern": "^com\\.(android|google\\.android)\\.packageinstaller$",
+      "reason": "Installs and updates apps, including firmware app updates.",
+      "source": "Core package rule idea from cleanyourtv by Gathin23 (MIT), written for head units in this project's own words; Role of the package in Android itself (Android Open Source Project)"
+    },
+    {
+      "pattern": "^com\\.(android|google\\.android)\\.permissioncontroller$",
+      "reason": "Grants permissions. Apps that need the microphone or location stop working without it.",
+      "source": "Core package rule idea from cleanyourtv by Gathin23 (MIT), written for head units in this project's own words; Role of the package in Android itself (Android Open Source Project)"
+    },
+    {
+      "pattern": "^com\\.(android|google\\.android)\\.ext\\.(services|shared)$",
+      "reason": "Shared Android services that other system parts depend on.",
+      "source": "Core package rule idea from cleanyourtv by Gathin23 (MIT), written for head units in this project's own words; Role of the package in Android itself (Android Open Source Project)"
+    },
+    {
+      "pattern": "^com\\.(android|google\\.android)\\.modulemetadata$",
+      "reason": "Tells Android which system modules are installed.",
+      "source": "Core package rule idea from cleanyourtv by Gathin23 (MIT), written for head units in this project's own words; Role of the package in Android itself (Android Open Source Project)"
+    },
+    {
+      "pattern": "^com\\.google\\.android\\.overlay\\.modules.*$",
+      "reason": "Settings for Android's system modules.",
+      "source": "Core package rule idea from cleanyourtv by Gathin23 (MIT), written for head units in this project's own words; Role of the package in Android itself (Android Open Source Project)"
+    },
+    {
+      "pattern": "^com\\.android\\.providers\\..*$",
+      "reason": "Stores settings, media, contacts and downloads for the whole system.",
+      "source": "Core package rule idea from cleanyourtv by Gathin23 (MIT), written for head units in this project's own words; Role of the package in Android itself (Android Open Source Project)"
+    },
+    {
+      "pattern": "^com\\.(android|google\\.android)\\.networkstack.*$",
+      "reason": "Wi-Fi and mobile data connections.",
+      "source": "Core package rule idea from cleanyourtv by Gathin23 (MIT), written for head units in this project's own words; Role of the package in Android itself (Android Open Source Project)"
+    },
+    {
+      "pattern": "^com\\.android\\.wifi.*$",
+      "reason": "Wi-Fi. Wireless CarPlay, Android Auto and this tool's connection use it.",
+      "source": "Core package rule idea from cleanyourtv by Gathin23 (MIT), written for head units in this project's own words; Role of the package in Android itself (Android Open Source Project)"
+    },
+    {
+      "pattern": "^com\\.(android|google\\.android)\\.tethering.*$",
+      "reason": "Hotspot and USB tethering.",
+      "source": "Core package rule idea from cleanyourtv by Gathin23 (MIT), written for head units in this project's own words; Role of the package in Android itself (Android Open Source Project)"
+    },
+    {
+      "pattern": "^com\\.android\\.inputmethod\\..*$",
+      "reason": "The on screen keyboard.",
+      "source": "Core package rule idea from cleanyourtv by Gathin23 (MIT), written for head units in this project's own words; Role of the package in Android itself (Android Open Source Project)"
+    },
+    {
+      "pattern": "^com\\.(android|google\\.android)\\.webview$",
+      "reason": "Shows web pages inside other apps, including many settings and login screens.",
+      "source": "Core package rule idea from cleanyourtv by Gathin23 (MIT), written for head units in this project's own words; Role of the package in Android itself (Android Open Source Project)"
+    },
+    {
+      "pattern": "^com\\.android\\.(externalstorage|mtp)$",
+      "reason": "Access to USB sticks, SD cards and the unit's storage.",
+      "source": "Core package rule idea from cleanyourtv by Gathin23 (MIT), written for head units in this project's own words; Role of the package in Android itself (Android Open Source Project)"
+    },
+    {
+      "pattern": "^com\\.android\\.location\\.fused$",
+      "reason": "Location for maps and navigation.",
+      "source": "Core package rule idea from cleanyourtv by Gathin23 (MIT), written for head units in this project's own words; Role of the package in Android itself (Android Open Source Project)"
+    },
+    {
+      "pattern": "^com\\.android\\.sdksandbox$",
+      "reason": "An Android system service that other apps depend on.",
+      "source": "Core package rule idea from cleanyourtv by Gathin23 (MIT), written for head units in this project's own words; Role of the package in Android itself (Android Open Source Project)"
+    },
+    {
+      "pattern": "^com\\.google\\.android\\.(gms|gsf)$",
+      "reason": "Google Play services. Maps, the Play Store and Android Auto need it.",
+      "source": "Core package rule idea from cleanyourtv by Gathin23 (MIT), written for head units in this project's own words; Role of the package in Android itself (Android Open Source Project)"
+    }
+  ],
+  "vehicle": [
+    {
+      "family": "fyt",
+      "pattern": "^com\\.syu\\..*$",
+      "reason": "FYT car functions: reverse camera, steering wheel buttons, radio, CAN bus and settings for the car live here.",
+      "source": "Vehicle protection idea from CleanYourHeadUnit by maxhayim (MIT) and public notes in the XDA Forums head unit threads"
+    },
+    {
+      "family": "mtc",
+      "pattern": "^(com|android)\\.microntek\\..*$",
+      "reason": "MTC car functions: reverse camera, steering wheel buttons, radio, CAN bus and settings for the car live here.",
+      "source": "Vehicle protection idea from CleanYourHeadUnit by maxhayim (MIT) and public notes in the XDA Forums head unit threads"
+    },
+    {
+      "family": "tw",
+      "pattern": "^com\\.tw\\..*$",
+      "reason": "DoFun car functions: reverse camera, steering wheel buttons, radio, CAN bus and settings for the car live here.",
+      "source": "Vehicle protection idea from CleanYourHeadUnit by maxhayim (MIT) and public notes in the XDA Forums head unit threads"
+    }
+  ],
+  "keyword": {
+    "words": [
+      "mcu",
+      "canbus",
+      "can",
+      "car",
+      "vehicle",
+      "radio",
+      "fm",
+      "dab",
+      "bt",
+      "bluetooth",
+      "camera",
+      "avm",
+      "reverse",
+      "backcar",
+      "steering",
+      "swc",
+      "wheel",
+      "amp",
+      "dsp",
+      "eq",
+      "audio",
+      "sound",
+      "mic",
+      "hvac",
+      "climate",
+      "door",
+      "tpms",
+      "radar",
+      "parking",
+      "obd",
+      "gps",
+      "gnss",
+      "factory",
+      "update",
+      "ota",
+      "fota",
+      "recovery",
+      "boot",
+      "launcher",
+      "keyboard",
+      "ime"
+    ],
+    "exempt_namespaces": [
+      "com.android.",
+      "com.google.android.",
+      "android."
+    ],
+    "reason": "Its name contains a word that car functions use. It may drive a camera, a button, the radio, the sound or an update. Keep it unless there is evidence it is not needed.",
+    "source": "Vehicle protection idea from CleanYourHeadUnit by maxhayim (MIT) and public notes in the XDA Forums head unit threads"
+  },
+  "link": [
+    {
+      "pattern": "carlink|zlink|autokit|carplay|androidauto|tlink|easyconn|carbit",
+      "reason": "Phone projection bridge: this app is what makes CarPlay or Android Auto appear on the screen.",
+      "source": "Common phone projection apps on aftermarket head units, as named in the head unit threads on XDA Forums"
+    }
+  ]
+}
