@@ -60,5 +60,22 @@ class UnitRecordTest(unittest.TestCase):
         self.assertEqual(read_text(UNITS, "README.md"), report.table())
 
 
+class ReadmeTest(unittest.TestCase):
+    def setUp(self):
+        self.readme = read_text(ROOT, "README.md")
+
+    def test_readme_lists_every_unit_from_the_records(self):
+        rows = report.rows(prefix="units/")
+        self.assertTrue(rows)
+        for row in rows:
+            self.assertIn(row, self.readme)
+
+    def test_readme_says_how_the_project_is_built(self):
+        self.assertIn(
+            "cleanyourdash is written with Claude Code, an AI coding agent, and directed and "
+            "reviewed by its maintainer.", " ".join(self.readme.split()),
+        )
+
+
 if __name__ == "__main__":
     unittest.main()
