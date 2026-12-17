@@ -1,7 +1,7 @@
 # Rules for coding agents
 
 This file is for any coding agent working in this repository: Claude Code, Gemini CLI,
-Codex, Cursor or another. `CLAUDE.md` and `GEMINI.md` point here.
+Codex, Cursor or another. [CLAUDE.md](CLAUDE.md) and [GEMINI.md](GEMINI.md) point here.
 
 ## 1. Which job are you doing?
 
@@ -52,15 +52,15 @@ each one. Follow them even where the tool cannot check.
 | `tools/dashlib/` | The library: `adb.py` (the only place adb runs), `probe.py`, `backup.py`, `classify.py`, `lists.py`, `apply.py`, `record.py`, `restore.py`, `check.py`, `netcheck.py`, `sanitise.py`, `report.py`. |
 | `data/protected.json` | Protection rules, the single source of truth. |
 | `data/families.json` | How each board family is recognised. |
-| `units/` | One folder per unit: `unit.json`, `debloat.txt`, `notes.md`. |
-| `docs/` | The design, decisions, connection guide, checklist, restore and troubleshooting pages, and the unit list workflow. |
+| `units/` | One folder per unit: `unit.json`, `debloat.txt`, `notes.md`. The [table](units/README.md) is generated. |
+| `docs/` | The [design](docs/DESIGN.md), [decisions](docs/DECISIONS.md), [connection guide](docs/connecting.md), [checklist](docs/checklist.md), [restore](docs/restore.md) and [troubleshooting](docs/troubleshooting.md) pages, and the unit list workflow. |
 | `tests/` | The suite, with `fake_adb.py` standing in for a head unit and fixtures in `tests/fixtures/`. |
 
 ## 4. Where a change goes
 
 | Change | How |
 |---|---|
-| A new unit, or a better list for one | A pull request, following `docs/workflows/unit-list.md`. |
+| A new unit, or a better list for one | A pull request, following [docs/workflows/unit-list.md](docs/workflows/unit-list.md). |
 | A fix to the tool, a test, or the docs | A pull request. |
 | Safety rules, protected packages (`data/protected.json`), or CI | An issue for the maintainer first. Do not open a pull request that changes them. |
 
